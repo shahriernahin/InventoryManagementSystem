@@ -1,0 +1,65 @@
+@model ItemEditViewModel
+@{ ViewData["Title"] = "Edit Item: " + Model.CustomId; }
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Inventory" asp-action="Details" asp-route-id="@Model.InventoryId">Back to Inventory</a></li>
+        <li class="breadcrumb-item active">Edit @Model.CustomId</li>
+    </ol>
+</nav>
+
+<h2><i class="bi bi-pencil"></i> Edit Item</h2>
+<div class="card shadow-sm mt-3"><div class="card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <form asp-action="Edit" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="InventoryId" />
+        <input type="hidden" asp-for="Version" />
+        <div class="mb-3">
+            <label class="form-label">Custom ID</label>
+            <input asp-for="CustomId" class="form-control" />
+        </div>
+
+        @if (Model.CustomFields != null)
+        {
+            @for (int i = 0; i < Model.CustomFields.Count; i++)
+            {
+                var cf = Model.CustomFields[i];
+                var fv = i < Model.FieldValues.Count ? Model.FieldValues[i] : null;
+                <input type="hidden" name="FieldValues[@i].CustomFieldId" value="@cf.Id" />
+                <div class="mb-3">
+                    <label class="form-label">@cf.Title
+                        @if (cf.Description != null) { <small class="text-muted">(@cf.Description)</small> }
+                    </label>
+                    @switch (cf.FieldType)
+                    {
+                        case FieldType.SingleLineText:
+                            <input type="text" name="FieldValues[@i].StringValue" class="form-control" value="@(fv?.StringValue)" />
+                            break;
+                        case FieldType.MultiLineText:
+                            <textarea name="FieldValues[@i].StringValue" class="form-control" rows="3">@(fv?.StringValue)</textarea>
+                            break;
+                        case FieldType.Numeric:
+                            <input type="number" name="FieldValues[@i].NumericValue" class="form-control" step="any" value="@(fv?.NumericValue)" />
+                            break;
+                        case FieldType.Boolean:
+                            <div class="form-check">
+                                <input type="checkbox" name="FieldValues[@i].BooleanValue" value="true" class="form-check-input" @(fv?.BooleanValue == true ? "checked" : "") />
+                                <label class="form-check-label">Yes</label>
+                            </div>
+                            break;
+                        case FieldType.DocumentLink:
+                            <input type="url" name="FieldValues[@i].StringValue" class="form-control" value="@(fv?.StringValue)" placeholder="https://..." />
+                            break;
+                    }
+                </div>
+            }
+        }
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Save Changes</button>
+            <a asp-controller="Inventory" asp-action="Details" asp-route-id="@Model.InventoryId" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div></div>

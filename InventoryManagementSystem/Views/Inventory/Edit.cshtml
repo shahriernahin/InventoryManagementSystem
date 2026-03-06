@@ -1,0 +1,88 @@
+@model InventoryEditViewModel
+@{ ViewData["Title"] = "Edit: " + Model.Title; }
+
+<h2><i class="bi bi-pencil"></i> Edit Inventory</h2>
+<div class="card shadow-sm mt-3"><div class="card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <form asp-action="Edit" method="post" id="editForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="Version" id="inventoryVersion" />
+        <div class="mb-3"><label class="form-label">Title *</label><input asp-for="Title" class="form-control auto-save-field" required /></div>
+        <div class="mb-3"><label class="form-label">Description (Markdown)</label><textarea asp-for="Description" class="form-control auto-save-field" rows="4"></textarea></div>
+        <div class="mb-3"><label class="form-label">Category</label><select asp-for="Category" asp-items="Html.GetEnumSelectList<InventoryCategory>()" class="form-select auto-save-field"></select></div>
+        <div class="mb-3"><label class="form-label">Tags (comma separated)</label><input asp-for="Tags" class="form-control" id="tagInput" autocomplete="off" /><div id="tagSuggestions" class="list-group position-absolute" style="z-index:1000;"></div></div>
+        <div class="form-check mb-3"><input asp-for="IsPublic" class="form-check-input auto-save-field" /><label asp-for="IsPublic" class="form-check-label">Public</label></div>
+
+        @if (Model.ImageUrl != null) {
+            <div class="mb-3"><img src="@Model.ImageUrl" alt="Inventory image" class="rounded" style="max-height:200px;" /></div>
+        }
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Save</button>
+            <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+        <small class="text-muted" id="autoSaveStatus"></small>
+    </form>
+    <hr />
+    <h5>Upload Image</h5>
+    <form asp-action="UploadImage" method="post" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="@Model.Id" />
+        <div class="input-group"><input type="file" name="image" class="form-control" accept="image/*" /><button type="submit" class="btn btn-outline-primary">Upload</button></div>
+    </form>
+</div></div>
+
+@section Scripts {
+<script>
+// Auto-save every 8 seconds
+var hasChanges = false;
+document.querySelectorAll('.auto-save-field').forEach(function(el) {
+    el.addEventListener('input', function() { hasChanges = true; });
+    el.addEventListener('change', function() { hasChanges = true; });
+});
+
+setInterval(function() {
+    if (!hasChanges) return;
+    hasChanges = false;
+    var form = document.getElementById('editForm');
+    var data = {
+        id: @Model.Id,
+        title: form.querySelector('[name="Title"]').value,
+        description: form.querySelector('[name="Description"]').value,
+        category: parseInt(form.querySelector('[name="Category"]').value),
+        isPublic: form.querySelector('[name="IsPublic"]').checked,
+        version: parseInt(document.getElementById('inventoryVersion').value)
+    };
+    fetch('/Inventory/AutoSave', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+    }).then(r => r.json()).then(res => {
+        var status = document.getElementById('autoSaveStatus');
+        if (res.success) {
+            document.getElementById('inventoryVersion').value = res.newVersion;
+            status.textContent = 'Auto-saved at ' + new Date().toLocaleTimeString();
+            status.className = 'text-muted';
+        } else {
+            status.textContent = 'Auto-save failed: ' + res.error;
+            status.className = 'text-danger';
+        }
+    });
+}, 8000);
+
+// Tag autocomplete
+document.getElementById('tagInput').addEventListener('input', function() {
+    var val = this.value.split(',').pop().trim();
+    if (val.length < 1) { document.getElementById('tagSuggestions').innerHTML = ''; return; }
+    fetch('/Inventory/SearchTags?term=' + encodeURIComponent(val))
+        .then(r => r.json()).then(tags => {
+            var sg = document.getElementById('tagSuggestions');
+            sg.innerHTML = tags.map(t => '<a href="#" class="list-group-item list-group-item-action tag-suggestion">' + t + '</a>').join('');
+            sg.querySelectorAll('.tag-suggestion').forEach(el => el.addEventListener('click', function(e) {
+                e.preventDefault();
+                var input = document.getElementById('tagInput');
+                var parts = input.value.split(','); parts.pop(); parts.push(' ' + this.textContent);
+                input.value = parts.join(',') + ', ';
+                sg.innerHTML = ''; input.focus();
+            }));
+        });
+});
+</script>
+}

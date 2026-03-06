@@ -1,0 +1,79 @@
+@model AdminUserListViewModel
+@{ ViewData["Title"] = "Admin - User Management"; }
+
+<h2><i class="bi bi-shield-lock"></i> Admin Panel - User Management</h2>
+<p class="text-muted">Manage users, block/unblock, and assign admin roles.</p>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle sortable-table" id="adminUserTable">
+        <thead class="table-light">
+            <tr>
+                <th class="sortable" data-sort="name">Display Name <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="email">Email <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="status">Status <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="role">Role <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="date">Joined <i class="bi bi-arrow-down-up"></i></th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var user in Model.Users)
+            {
+                <tr>
+                    <td data-value="@user.DisplayName">@user.DisplayName</td>
+                    <td data-value="@user.Email">@user.Email</td>
+                    <td data-value="@(user.IsBlocked ? "blocked" : "active")">
+                        @if (user.IsBlocked) { <span class="badge bg-danger">Blocked</span> }
+                        else { <span class="badge bg-success">Active</span> }
+                    </td>
+                    <td data-value="@(user.IsAdmin ? "admin" : "user")">
+                        @if (user.IsAdmin) { <span class="badge bg-warning text-dark">Admin</span> }
+                        else { <span class="badge bg-secondary">User</span> }
+                    </td>
+                    <td data-value="@user.CreatedAt.Ticks">@user.CreatedAt.ToString("MMM dd, yyyy")</td>
+                    <td>
+                        <div class="btn-group btn-group-sm">
+                            @if (user.IsBlocked)
+                            {
+                                <form asp-action="Unblock" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <button type="submit" class="btn btn-outline-success btn-sm" title="Unblock"><i class="bi bi-unlock"></i></button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="Block" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <button type="submit" class="btn btn-outline-warning btn-sm" title="Block"><i class="bi bi-lock"></i></button>
+                                </form>
+                            }
+                            @if (user.IsAdmin)
+                            {
+                                <form asp-action="RemoveAdmin" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <button type="submit" class="btn btn-outline-secondary btn-sm" title="Remove Admin"><i class="bi bi-shield-minus"></i></button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="MakeAdmin" method="post" class="d-inline">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="userId" value="@user.Id" />
+                                    <button type="submit" class="btn btn-outline-warning btn-sm" title="Make Admin"><i class="bi bi-shield-plus"></i></button>
+                                </form>
+                            }
+                            <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Delete this user? This cannot be undone.');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="userId" value="@user.Id" />
+                                <button type="submit" class="btn btn-outline-danger btn-sm" title="Delete"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

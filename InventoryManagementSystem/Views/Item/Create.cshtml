@@ -1,0 +1,61 @@
+@model ItemCreateViewModel
+@{ ViewData["Title"] = "Add Item"; var customFields = ViewData["CustomFields"] as List<CustomField> ?? new List<CustomField>(); }
+
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Inventory" asp-action="Details" asp-route-id="@Model.InventoryId">Back to Inventory</a></li>
+        <li class="breadcrumb-item active">Add Item</li>
+    </ol>
+</nav>
+
+<h2><i class="bi bi-plus-circle"></i> Add New Item</h2>
+<div class="card shadow-sm mt-3"><div class="card-body">
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <form asp-action="Create" method="post">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="InventoryId" />
+        <div class="mb-3">
+            <label class="form-label">Custom ID</label>
+            <input asp-for="CustomId" class="form-control" readonly />
+            <small class="form-text">Auto-generated based on inventory ID format</small>
+        </div>
+
+        @for (int i = 0; i < customFields.Count; i++)
+        {
+            var cf = customFields[i];
+            <input type="hidden" name="FieldValues[@i].CustomFieldId" value="@cf.Id" />
+            <div class="mb-3">
+                <label class="form-label">@cf.Title
+                    @if (cf.Description != null) { <small class="text-muted">(@cf.Description)</small> }
+                </label>
+                @switch (cf.FieldType)
+                {
+                    case FieldType.SingleLineText:
+                        <input type="text" name="FieldValues[@i].StringValue" class="form-control" />
+                        break;
+                    case FieldType.MultiLineText:
+                        <textarea name="FieldValues[@i].StringValue" class="form-control" rows="3"></textarea>
+                        break;
+                    case FieldType.Numeric:
+                        <input type="number" name="FieldValues[@i].NumericValue" class="form-control" step="any" />
+                        break;
+                    case FieldType.Boolean:
+                        <div class="form-check">
+                            <input type="checkbox" name="FieldValues[@i].BooleanValue" value="true" class="form-check-input" />
+                            <label class="form-check-label">Yes</label>
+                        </div>
+                        break;
+                    case FieldType.DocumentLink:
+                        <input type="url" name="FieldValues[@i].StringValue" class="form-control" placeholder="https://..." />
+                        <small class="form-text">Enter document/image URL (use Cloudinary to upload first)</small>
+                        break;
+                }
+            </div>
+        }
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Create Item</button>
+            <a asp-controller="Inventory" asp-action="Details" asp-route-id="@Model.InventoryId" class="btn btn-outline-secondary">Cancel</a>
+        </div>
+    </form>
+</div></div>

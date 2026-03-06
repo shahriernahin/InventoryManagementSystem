@@ -1,0 +1,41 @@
+@{ ViewData["Title"] = "Login"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-4">
+        <div class="card shadow">
+            <div class="card-body p-4">
+                <h3 class="text-center mb-4"><i class="bi bi-box-arrow-in-right"></i> Login</h3>
+                @if (TempData["Error"] != null)
+                {
+                    <div class="alert alert-danger">@TempData["Error"]</div>
+                }
+                <div asp-validation-summary="All" class="text-danger"></div>
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+                    <div class="mb-3">
+                        <label class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Password</label>
+                        <input type="password" name="password" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 mb-3">Login</button>
+                </form>
+                <hr />
+                <div class="d-grid gap-2">
+                    <a class="btn btn-outline-danger" asp-controller="Account" asp-action="ExternalLogin" asp-route-provider="Google" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+                        <i class="bi bi-google"></i> Sign in with Google
+                    </a>
+                    <a class="btn btn-outline-primary" asp-controller="Account" asp-action="ExternalLogin" asp-route-provider="Facebook" asp-route-returnUrl="@ViewData["ReturnUrl"]">
+                        <i class="bi bi-facebook"></i> Sign in with Facebook
+                    </a>
+                </div>
+                <p class="text-center mt-3 mb-0">
+                    Don&#39;t have an account? <a asp-action="Register">Register</a>
+                </p>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,83 @@
+@model HomeViewModel
+@{ ViewData["Title"] = "Home"; }
+
+<div class="row">
+    <div class="col-lg-8">
+        <h2 class="mb-3"><i class="bi bi-clock-history"></i> Latest Inventories</h2>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Name</th>
+                        <th>Creator</th>
+                        <th>Category</th>
+                        <th>Items</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var inv in Model.LatestInventories)
+                    {
+                        <tr class="clickable-row" data-href="@Url.Action("Details", "Inventory", new { id = inv.Id })">
+                            <td>
+                                @if (inv.ImageUrl != null)
+                                {
+                                    <img src="@inv.ImageUrl" alt="" class="rounded me-2" style="width:32px;height:32px;object-fit:cover;" />
+                                }
+                                <strong>@inv.Title</strong>
+                                @if (inv.Tags.Any())
+                                {
+                                    <br/><small class="text-muted">@string.Join(", ", inv.Tags.Select(t => "#" + t))</small>
+                                }
+                            </td>
+                            <td><a asp-controller="Account" asp-action="Profile" asp-route-id="@inv.CreatorId">@inv.CreatorName</a></td>
+                            <td><span class="badge bg-secondary">@inv.Category</span></td>
+                            <td>@inv.ItemCount</td>
+                            <td>@inv.CreatedAt.ToString("MMM dd, yyyy")</td>
+                        </tr>
+                    }
+                    @if (!Model.LatestInventories.Any())
+                    {
+                        <tr><td colspan="5" class="text-center text-muted py-4">No inventories yet. Be the first to create one!</td></tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="mb-3 mt-4"><i class="bi bi-trophy"></i> Top 5 Most Popular</h2>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr><th>Name</th><th>Creator</th><th>Items</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var inv in Model.TopInventories)
+                    {
+                        <tr class="clickable-row" data-href="@Url.Action("Details", "Inventory", new { id = inv.Id })">
+                            <td><strong>@inv.Title</strong></td>
+                            <td>@inv.CreatorName</td>
+                            <td><span class="badge bg-primary">@inv.ItemCount</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="card">
+            <div class="card-header"><h5 class="mb-0"><i class="bi bi-tags"></i> Tag Cloud</h5></div>
+            <div class="card-body tag-cloud">
+                @foreach (var tag in Model.TagCloud)
+                {
+                    <a asp-controller="Home" asp-action="TagSearch" asp-route-tag="@tag.Name"
+                       class="tag-item tag-weight-@tag.Weight">@tag.Name</a>
+                }
+                @if (!Model.TagCloud.Any())
+                {
+                    <p class="text-muted mb-0">No tags yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

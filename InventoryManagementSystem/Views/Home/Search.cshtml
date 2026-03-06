@@ -1,0 +1,57 @@
+@model SearchResultsViewModel
+@{ ViewData["Title"] = "Search: " + Model.Query; }
+
+<h2><i class="bi bi-search"></i> Search Results for "@Model.Query"</h2>
+
+@if (Model.Inventories.Any())
+{
+    <h4 class="mt-4">Inventories</h4>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>Name</th><th>Creator</th><th>Category</th><th>Items</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var inv in Model.Inventories)
+                {
+                    <tr class="clickable-row" data-href="@Url.Action("Details", "Inventory", new { id = inv.Id })">
+                        <td><strong>@inv.Title</strong></td>
+                        <td>@inv.CreatorName</td>
+                        <td><span class="badge bg-secondary">@inv.Category</span></td>
+                        <td>@inv.ItemCount</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (Model.Items.Any())
+{
+    <h4 class="mt-4">Items</h4>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead class="table-light">
+                <tr><th>Custom ID</th><th>Inventory</th><th>Created By</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model.Items)
+                {
+                    <tr class="clickable-row" data-href="@Url.Action("Details", "Item", new { id = item.Id })">
+                        <td><code>@item.CustomId</code></td>
+                        <td><a asp-controller="Inventory" asp-action="Details" asp-route-id="@item.InventoryId">@item.InventoryTitle</a></td>
+                        <td>@item.CreatedByName</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+@if (!Model.Inventories.Any() && !Model.Items.Any())
+{
+    <div class="text-center py-5 text-muted">
+        <i class="bi bi-emoji-frown" style="font-size:3rem;"></i>
+        <p class="mt-2">No results found for "@Model.Query".</p>
+    </div>
+}

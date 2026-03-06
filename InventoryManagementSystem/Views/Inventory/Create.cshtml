@@ -1,0 +1,62 @@
+@model InventoryCreateViewModel
+@{ ViewData["Title"] = "Create Inventory"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <h2><i class="bi bi-plus-circle"></i> Create New Inventory</h2>
+        <div class="card shadow-sm mt-3">
+            <div class="card-body">
+                <form asp-action="Create" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="All" class="text-danger"></div>
+                    <div class="mb-3">
+                        <label class="form-label">Title *</label>
+                        <input asp-for="Title" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Description (Markdown supported)</label>
+                        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Category</label>
+                        <select asp-for="Category" asp-items="Html.GetEnumSelectList<InventoryCategory>()" class="form-select"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Tags (comma separated)</label>
+                        <input asp-for="Tags" class="form-control" id="tagInput" autocomplete="off" />
+                        <div id="tagSuggestions" class="list-group position-absolute" style="z-index:1000;"></div>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="IsPublic" class="form-check-input" />
+                        <label asp-for="IsPublic" class="form-check-label">Public (all authenticated users can add items)</label>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg"></i> Create</button>
+                        <a asp-controller="Account" asp-action="Profile" class="btn btn-outline-secondary">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+document.getElementById('tagInput').addEventListener('input', function() {
+    const val = this.value.split(',').pop().trim();
+    if (val.length < 1) { document.getElementById('tagSuggestions').innerHTML = ''; return; }
+    fetch('/Inventory/SearchTags?term=' + encodeURIComponent(val))
+        .then(r => r.json()).then(tags => {
+            const sg = document.getElementById('tagSuggestions');
+            sg.innerHTML = tags.map(t => '<a href="#" class="list-group-item list-group-item-action tag-suggestion">' + t + '</a>').join('');
+            sg.querySelectorAll('.tag-suggestion').forEach(el => el.addEventListener('click', function(e) {
+                e.preventDefault();
+                const input = document.getElementById('tagInput');
+                const parts = input.value.split(','); parts.pop(); parts.push(' ' + this.textContent);
+                input.value = parts.join(',') + ', ';
+                sg.innerHTML = ''; input.focus();
+            }));
+        });
+});
+</script>
+}

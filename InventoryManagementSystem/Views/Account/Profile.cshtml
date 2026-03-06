@@ -1,0 +1,66 @@
+@model UserProfileViewModel
+@{ ViewData["Title"] = Model.DisplayName + "'s Profile"; }
+
+<div class="d-flex align-items-center mb-4">
+    <div class="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center me-3" style="width:60px;height:60px;font-size:1.5rem;">
+        @(Model.DisplayName?[0..1].ToUpper() ?? "U")
+    </div>
+    <div>
+        <h2 class="mb-0">@Model.DisplayName</h2>
+        <small class="text-muted">@Model.Email &middot; Joined @Model.CreatedAt.ToString("MMM yyyy")</small>
+    </div>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h4><i class="bi bi-archive"></i> My Inventories</h4>
+    <a asp-controller="Inventory" asp-action="Create" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg"></i> New Inventory</a>
+</div>
+
+<div class="table-responsive mb-5">
+    <table class="table table-hover align-middle sortable-table" id="ownedTable">
+        <thead class="table-light">
+            <tr>
+                <th class="sortable" data-sort="title">Title <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="category">Category <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="items">Items <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="date">Created <i class="bi bi-arrow-down-up"></i></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var inv in Model.OwnedInventories)
+            {
+                <tr class="clickable-row" data-href="@Url.Action("Details", "Inventory", new { id = inv.Id })">
+                    <td data-value="@inv.Title">@inv.Title</td>
+                    <td data-value="@inv.Category"><span class="badge bg-secondary">@inv.Category</span></td>
+                    <td data-value="@inv.ItemCount">@inv.ItemCount</td>
+                    <td data-value="@inv.CreatedAt.Ticks">@inv.CreatedAt.ToString("MMM dd, yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<h4><i class="bi bi-unlock"></i> Inventories with Write Access</h4>
+<div class="table-responsive">
+    <table class="table table-hover align-middle sortable-table" id="accessTable">
+        <thead class="table-light">
+            <tr>
+                <th class="sortable" data-sort="title">Title <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="creator">Creator <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="items">Items <i class="bi bi-arrow-down-up"></i></th>
+                <th class="sortable" data-sort="date">Created <i class="bi bi-arrow-down-up"></i></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var inv in Model.AccessibleInventories)
+            {
+                <tr class="clickable-row" data-href="@Url.Action("Details", "Inventory", new { id = inv.Id })">
+                    <td data-value="@inv.Title">@inv.Title</td>
+                    <td data-value="@inv.CreatorName">@inv.CreatorName</td>
+                    <td data-value="@inv.ItemCount">@inv.ItemCount</td>
+                    <td data-value="@inv.CreatedAt.Ticks">@inv.CreatedAt.ToString("MMM dd, yyyy")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

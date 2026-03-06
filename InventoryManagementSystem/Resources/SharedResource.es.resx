@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <data name="AppTitle" xml:space="preserve"><value>Gestor de Inventario</value></data>
+  <data name="Home" xml:space="preserve"><value>Inicio</value></data>
+  <data name="Login" xml:space="preserve"><value>Iniciar Sesion</value></data>
+  <data name="Register" xml:space="preserve"><value>Registrarse</value></data>
+  <data name="Logout" xml:space="preserve"><value>Cerrar Sesion</value></data>
+  <data name="Search" xml:space="preserve"><value>Buscar</value></data>
+  <data name="SearchPlaceholder" xml:space="preserve"><value>Buscar inventarios y articulos...</value></data>
+  <data name="LatestInventories" xml:space="preserve"><value>Inventarios Recientes</value></data>
+  <data name="TopPopular" xml:space="preserve"><value>Top 5 Mas Populares</value></data>
+  <data name="TagCloud" xml:space="preserve"><value>Nube de Etiquetas</value></data>
+  <data name="CreateInventory" xml:space="preserve"><value>Crear Nuevo Inventario</value></data>
+  <data name="EditInventory" xml:space="preserve"><value>Editar Inventario</value></data>
+  <data name="DeleteInventory" xml:space="preserve"><value>Eliminar Inventario</value></data>
+  <data name="Title" xml:space="preserve"><value>Titulo</value></data>
+  <data name="Description" xml:space="preserve"><value>Descripcion</value></data>
+  <data name="Category" xml:space="preserve"><value>Categoria</value></data>
+  <data name="Tags" xml:space="preserve"><value>Etiquetas</value></data>
+  <data name="Public" xml:space="preserve"><value>Publico</value></data>
+  <data name="Items" xml:space="preserve"><value>Articulos</value></data>
+  <data name="Discussion" xml:space="preserve"><value>Discusion</value></data>
+  <data name="Settings" xml:space="preserve"><value>Configuracion</value></data>
+  <data name="CustomIDs" xml:space="preserve"><value>IDs Personalizados</value></data>
+  <data name="Access" xml:space="preserve"><value>Acceso</value></data>
+  <data name="Fields" xml:space="preserve"><value>Campos</value></data>
+  <data name="Stats" xml:space="preserve"><value>Estadisticas</value></data>
+  <data name="AddItem" xml:space="preserve"><value>Agregar Articulo</value></data>
+  <data name="EditItem" xml:space="preserve"><value>Editar Articulo</value></data>
+  <data name="Save" xml:space="preserve"><value>Guardar</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Cancelar</value></data>
+  <data name="Delete" xml:space="preserve"><value>Eliminar</value></data>
+  <data name="Created" xml:space="preserve"><value>Creado</value></data>
+  <data name="CreatedBy" xml:space="preserve"><value>Creado Por</value></data>
+  <data name="Email" xml:space="preserve"><value>Correo Electronico</value></data>
+  <data name="Password" xml:space="preserve"><value>Contrasena</value></data>
+  <data name="DisplayName" xml:space="preserve"><value>Nombre para Mostrar</value></data>
+  <data name="MyInventories" xml:space="preserve"><value>Mis Inventarios</value></data>
+  <data name="WriteAccess" xml:space="preserve"><value>Inventarios con Acceso de Escritura</value></data>
+  <data name="Admin" xml:space="preserve"><value>Administrador</value></data>
+  <data name="UserManagement" xml:space="preserve"><value>Gestion de Usuarios</value></data>
+  <data name="Block" xml:space="preserve"><value>Bloquear</value></data>
+  <data name="Unblock" xml:space="preserve"><value>Desbloquear</value></data>
+  <data name="MakeAdmin" xml:space="preserve"><value>Hacer Administrador</value></data>
+  <data name="RemoveAdmin" xml:space="preserve"><value>Quitar Administrador</value></data>
+  <data name="Status" xml:space="preserve"><value>Estado</value></data>
+  <data name="Role" xml:space="preserve"><value>Rol</value></data>
+  <data name="Active" xml:space="preserve"><value>Activo</value></data>
+  <data name="Blocked" xml:space="preserve"><value>Bloqueado</value></data>
+  <data name="Actions" xml:space="preserve"><value>Acciones</value></data>
+  <data name="PostComment" xml:space="preserve"><value>Publicar Comentario</value></data>
+  <data name="WriteComment" xml:space="preserve"><value>Escribe un comentario (Markdown compatible)...</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No se encontraron resultados.</value></data>
+  <data name="NoInventories" xml:space="preserve"><value>No hay inventarios aun. Se el primero en crear uno!</value></data>
+  <data name="NoItems" xml:space="preserve"><value>No hay articulos aun.</value></data>
+  <data name="SignInGoogle" xml:space="preserve"><value>Iniciar sesion con Google</value></data>
+  <data name="SignInFacebook" xml:space="preserve"><value>Iniciar sesion con Facebook</value></data>
+  <data name="AlreadyHaveAccount" xml:space="preserve"><value>Ya tienes una cuenta?</value></data>
+  <data name="DontHaveAccount" xml:space="preserve"><value>No tienes una cuenta?</value></data>
+  <data name="AccessDenied" xml:space="preserve"><value>Acceso Denegado</value></data>
+  <data name="ToggleTheme" xml:space="preserve"><value>Cambiar tema</value></data>
+  <data name="CustomId" xml:space="preserve"><value>ID Personalizado</value></data>
+  <data name="FieldValues" xml:space="preserve"><value>Valores de Campo</value></data>
+  <data name="UploadImage" xml:space="preserve"><value>Subir Imagen</value></data>
+  <data name="AutoSaved" xml:space="preserve"><value>Auto-guardado</value></data>
+  <data name="VersionConflict" xml:space="preserve"><value>Este registro fue modificado por otro usuario. Por favor actualice e intente de nuevo.</value></data>
+</root>

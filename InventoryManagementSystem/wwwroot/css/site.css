@@ -1,0 +1,177 @@
+/* Inventory Management System - Site Styles */
+
+/* Theme variables */
+[data-bs-theme="light"] {
+    --bs-body-bg: #f8f9fa;
+    --card-bg: #ffffff;
+    --table-hover-bg: rgba(0, 0, 0, 0.03);
+}
+
+[data-bs-theme="dark"] {
+    --bs-body-bg: #1a1a2e;
+    --card-bg: #16213e;
+    --table-hover-bg: rgba(255, 255, 255, 0.05);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+}
+
+/* Clickable table rows */
+.clickable-row {
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+}
+
+.clickable-row:hover {
+    background-color: var(--table-hover-bg);
+}
+
+/* Tag cloud */
+.tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 8px;
+}
+
+.tag-item {
+    text-decoration: none;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: var(--bs-primary-bg-subtle);
+    color: var(--bs-primary);
+    transition: all 0.2s;
+}
+
+.tag-item:hover {
+    background: var(--bs-primary);
+    color: white;
+}
+
+.tag-weight-1 { font-size: 0.8rem; }
+.tag-weight-2 { font-size: 0.9rem; }
+.tag-weight-3 { font-size: 1rem; font-weight: 500; }
+.tag-weight-4 { font-size: 1.1rem; font-weight: 600; }
+.tag-weight-5 { font-size: 1.2rem; font-weight: 700; }
+
+/* Sortable table headers */
+.sortable {
+    cursor: pointer;
+    user-select: none;
+}
+
+.sortable:hover {
+    background-color: var(--table-hover-bg);
+}
+
+.sortable .bi-arrow-down-up {
+    font-size: 0.75rem;
+    opacity: 0.5;
+}
+
+/* Markdown content styling */
+.markdown-content h1, .markdown-content h2, .markdown-content h3 {
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.markdown-content pre {
+    background: var(--bs-tertiary-bg);
+    padding: 1rem;
+    border-radius: 0.375rem;
+    overflow-x: auto;
+}
+
+.markdown-content code {
+    font-size: 0.875em;
+}
+
+.markdown-content img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Comment cards */
+.comment-card {
+    border-left: 3px solid var(--bs-primary);
+}
+
+/* Drag handle */
+.bi-grip-vertical {
+    font-size: 1.2rem;
+}
+
+/* ID element badges */
+.id-element .badge, .field-item .badge {
+    min-width: 100px;
+    text-align: center;
+}
+
+/* Toolbar styling */
+.toolbar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+/* Auto-save status */
+#autoSaveStatus {
+    display: inline-block;
+    margin-left: 1rem;
+    font-size: 0.85rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .btn-group .btn {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .tag-cloud {
+        gap: 4px;
+    }
+
+    .table th, .table td {
+        padding: 0.5rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Like button animation */
+.like-btn .bi-heart-fill {
+    color: #dc3545;
+}
+
+.like-btn:hover {
+    transform: scale(1.1);
+    transition: transform 0.2s;
+}
+
+/* Tab content padding */
+.tab-content > .tab-pane {
+    padding-top: 1rem;
+}
+
+/* Form styling */
+.form-label {
+    font-weight: 500;
+}
+
+/* Profile avatar */
+.rounded-circle {
+    flex-shrink: 0;
+}
+
+/* Search input in navbar */
+.navbar .input-group {
+    min-width: 200px;
+}
